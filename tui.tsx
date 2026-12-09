@@ -33,11 +33,9 @@ const PACE_START_USED_PCT = 10
 // Hue and lightness are preserved, so only the vividness changes.
 const FILL_SATURATION = 0.4
 const TEXT_SATURATION = 0.7
-// The header badge is a brand element, not a status colour. A medium steel
-// blue with white ink keeps the classic blue-chip look without the weight of
-// black, on both light and dark themes.
-const BADGE_BG = "#4678ac"
-const BADGE_INK = "#ffffff"
+// The header title reuses the brand steel blue as text ink (no background) —
+// reads well on both light and dark themes.
+const ACCENT = "#4678ac"
 
 const FIVE_HOUR_MS = 5 * 3_600_000
 const WEEK_MS = 7 * 86_400_000
@@ -363,11 +361,9 @@ export default Plugin.define({
             justifyContent="space-between"
             alignItems="center"
           >
-            <box paddingLeft={1} paddingRight={1} backgroundColor={BADGE_BG}>
-              <text fg={BADGE_INK}>
-                <b>Go Usage</b>
-              </text>
-            </box>
+            <text fg={ACCENT}>
+              <b>Go Usage</b>
+            </text>
             <text fg={colors.muted}>{month}</text>
           </box>
           {rows.map((row) => {
@@ -405,11 +401,9 @@ export default Plugin.define({
             ) : (
               <box width="100%" flexDirection="column" marginTop={1}>
                 <box width="100%" flexDirection="row">
-                  <box paddingLeft={1} paddingRight={1} backgroundColor={BADGE_BG}>
-                    <text fg={BADGE_INK}>
-                      <b>Go Usage</b>
-                    </text>
-                  </box>
+                  <text fg={ACCENT}>
+                    <b>Go Usage</b>
+                  </text>
                 </box>
                 <text fg={colors.muted}>{stateLine(s)}</text>
               </box>
