@@ -362,7 +362,6 @@ export default Plugin.define({
             flexDirection="row"
             justifyContent="space-between"
             alignItems="center"
-            marginBottom={1}
           >
             <box paddingLeft={1} paddingRight={1} backgroundColor={BADGE_BG}>
               <text fg={BADGE_INK}>
@@ -405,7 +404,7 @@ export default Plugin.define({
               <Meters status={s.status} />
             ) : (
               <box width="100%" flexDirection="column" marginTop={1}>
-                <box width="100%" flexDirection="row" marginBottom={1}>
+                <box width="100%" flexDirection="row">
                   <box paddingLeft={1} paddingRight={1} backgroundColor={BADGE_BG}>
                     <text fg={BADGE_INK}>
                       <b>Go Usage</b>
