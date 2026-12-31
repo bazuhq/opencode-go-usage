@@ -22,7 +22,7 @@ wk ███████████████┃░░░░ 76%  4d 12h
 mo ██████████████████┃░ 91% 22d 13h
 ```
 
-- **Header (`Go Usage` + `$used/$limit`)**: Monthly spent and total cap, on a blue brand badge (`#4678ac` with white ink, 4.62:1 contrast) so the header never competes with a status colour.
+- **Header (`Go Usage` + `$used/$limit`)**: Monthly spent and total cap, on a blue brand badge (`#4678ac` with white ink, 4.62:1 contrast) so the header never competes with a status colour. Clicking the `Go Usage` title (in both the meters and offline/connect-prompt states) opens `https://opencode.ai/console/` in Safari (`open -a Safari`, new tab brought to front; 600 ms double-click debounce, error toast on failure).
 - **Two independent colour channels**:
   - **Percentage text = quota pressure.** Green below 75%, yellow from 75% to 90%, red at 90% and above. Warning and error values are drawn bold.
   - **Bar fill = pace.** Green when usage is more than 2 percentage points behind the `┃` line, yellow when within 2 points (including exactly on the line), red once usage passes the line. During the first 5% of a window the bar stays green while usage is below 10%, so one early request does not flash red.

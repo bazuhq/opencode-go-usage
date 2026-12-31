@@ -13,8 +13,10 @@
 /** @jsxImportSource @opentui/solid */
 import { Plugin } from "@opencode/plugin/tui"
 import { Show, createSignal } from "solid-js"
+import { spawn } from "node:child_process"
 
 const GO_STATUS_URL = "https://opencode.ai/console/api/go/status"
+const CONSOLE_URL = "https://opencode.ai/console/"
 const REFRESH_MS = 60_000
 const FETCH_TIMEOUT_MS = 8_000
 const BAR_WIDTH = 20
@@ -259,6 +261,33 @@ function palette(theme: any) {
 export default Plugin.define({
   id: "go-usage",
   setup(context) {
+    // Clicking the title opens the Console dashboard in Safari (new tab, brought to front).
+    let lastOpenAt = 0
+    function openConsole(): void {
+      const now = Date.now()
+      if (now - lastOpenAt < 600) return
+      lastOpenAt = now
+      let reported = false
+      const fail = (reason: string) => {
+        if (reported) return
+        reported = true
+        context.ui.toast.show({
+          title: "Go Usage",
+          message: `打开失败：${reason}`,
+          variant: "error",
+        })
+      }
+      try {
+        const child = spawn("open", ["-a", "Safari", CONSOLE_URL], { stdio: "ignore" })
+        child.once("error", (err) => fail(err.message))
+        child.once("close", (code) => {
+          if (code !== 0) fail(`open 退出码 ${code ?? "unknown"}`)
+        })
+      } catch (err: any) {
+        fail(String(err?.message ?? err))
+      }
+    }
+
     async function readAuth(): Promise<{ access: string; orgID: string } | null> {
       try {
         const client: any = context.client
@@ -361,7 +390,7 @@ export default Plugin.define({
             justifyContent="space-between"
             alignItems="center"
           >
-            <text fg={ACCENT}>
+            <text fg={ACCENT} onMouseDown={openConsole}>
               <b>Go Usage</b>
             </text>
             <text fg={colors.muted}>{month}</text>
@@ -401,7 +430,7 @@ export default Plugin.define({
             ) : (
               <box width="100%" flexDirection="column" marginTop={1}>
                 <box width="100%" flexDirection="row">
-                  <text fg={ACCENT}>
+                  <text fg={ACCENT} onMouseDown={openConsole}>
                     <b>Go Usage</b>
                   </text>
                 </box>
